@@ -1,11 +1,18 @@
 name: Java CI with Maven
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ] 
+
+permissions:
+  contents: read
+  pull-requests: write 
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v4
 
@@ -14,14 +21,14 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
+        cache: 'maven'
 
-    - name: Build and Verify with Maven
-      # mvn verify sẽ chạy cả unit test và check coverage
+    - name: Build and Test
       run: mvn verify
 
-    - name: Upload JaCoCo Report
-      if: always() # Luôn upload kể cả khi build fail để kiểm tra nguyên nhân
-      uses: actions/upload-artifact@v4
+    - name: Checkstyle Review
+      uses: dbelyaev/action-checkstyle@master
+      if: failure() # Chỉ chạy nếu bước mvn verify phát hiện lỗi vi phạm
       with:
-        name: jacoco-report
-        path: target/site/jacoco/
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        level: warning 
