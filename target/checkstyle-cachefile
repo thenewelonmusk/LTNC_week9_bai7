@@ -1,0 +1,4 @@
+#Thu May 07 20:52:32 GMT+07:00 2026
+configuration*?=1BD3167F49A71EF925DE5DEF3E0168FC5DEB297F
+module-resource*?\:checkstyle-suppressions.xml=A0632F5192D333B1CCEA8CA800F02A6BDDDDD83B
+module-resource*?\:checkstyle-xpath-suppressions.xml=714BACA83D68DC35BD929A1E667EFA240A73E9BD
